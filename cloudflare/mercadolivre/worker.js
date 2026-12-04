@@ -1067,4 +1067,246 @@ const BLOCKED_TERMS = [
   "xbox",
   "nintendo",
   "videogame",
-  " --- TRUNCATED --- 120,901 chars
+  "video game",
+  "drone",
+  "camera fotografica",
+  "camera profissional",
+
+  // ÁUDIO NÃO AUTOMOTIVO
+  "fone bluetooth",
+  "fone de ouvido",
+  "headset gamer",
+  "caixa de som bluetooth",
+  "caixa bluetooth",
+  "soundbar",
+  "home theater",
+  "microfone gamer",
+  "microfone condensador",
+  "karaoke",
+
+  // BRINQUEDOS / INFANTIL
+  "brinquedo",
+  "boneca",
+  "boneco",
+  "lego",
+  "quebra cabeca",
+  "quebra-cabeca",
+  "massinha",
+  "carrinho infantil",
+  "controle remoto infantil",
+  "ursinho",
+  "pelucia",
+  "fralda",
+  "mamadeira",
+  "chupeta",
+  "berco infantil",
+  "cadeira infantil",
+  "carrinho de bebe",
+
+  // ESPORTES
+  "bicicleta eletrica",
+  "bicicleta elétrica",
+  "skate",
+  "patins",
+  "patinete",
+  "bola de futebol",
+  "bola de basquete",
+  "bola de volei",
+  "chuteira",
+  "raquete",
+  "taco de sinuca",
+  "prancha de surf",
+  "surf",
+  "equipamento de academia",
+  "halter",
+  "halteres",
+  "anilha",
+  "barra de academia",
+  "esteira ergometrica",
+  "whey",
+  "whey protein",
+  "creatina",
+  "bcaa",
+  "pre treino",
+  "suplemento",
+  "vitamina",
+  "capacete",
+
+  // PET
+  "racao",
+  "petisco para cachorro",
+  "petisco para gato",
+  "cachorro",
+  "gato",
+  "gaiola",
+  "aquario",
+  "areia para gato",
+  "brinquedo para cachorro",
+  "brinquedo para gato",
+  "coleira para cachorro",
+  "coleira para gato",
+
+  // PAPELARIA / LIVROS
+  "livro",
+  "apostila",
+  "caderno",
+  "agenda",
+  "caneta",
+  "lapis",
+  "borracha",
+  "mochila escolar",
+  "estojo",
+  "material escolar",
+  "papelaria",
+  "chaveiro",
+
+  // JOIAS
+  "joia",
+  "joias",
+  "anel",
+  "alianca",
+  "brinco",
+  "colar",
+  "pulseira",
+  "corrente",
+  "pingente",
+  "piercing",
+
+  // DECORAÇÃO
+  "decoracao",
+  "quadro decorativo",
+  "vaso decorativo",
+  "vela decorativa",
+  "porta retrato",
+  "porta-retrato",
+  "enfeite",
+  "ornamento",
+
+  // EPI / SEGURANÇA NÃO AUTOMOTIVA
+  "colete",
+  "colete refletivo",
+  "colete reflexivo",
+  "colete de seguranca",
+  "blusao refletivo",
+  "capacete de obra",
+  "capacete de seguranca",
+  "capacete de moto cross",
+  "luva de seguranca",
+  "luva nitrilica",
+  "luva descartavel",
+  "oculos de protecao",
+  "protetor auricular",
+  "abafador de ruido",
+  "epi",
+
+  // JARDINAGEM / AGRICULTURA
+  "vaso de planta",
+  "semente",
+  "fertilizante",
+  "adubo",
+  "herbicida",
+  "inseticida",
+  "fungicida",
+  "mangueira de jardim",
+  "regador",
+  "tesoura de poda",
+  "rocadeira",
+  "cortador de grama",
+  "cortador de relva",
+
+  // CONSTRUÇÃO / CASA
+  "cimento",
+  "tijolo",
+  "telha",
+  "argamassa",
+  "rejunte",
+  "tinta de parede",
+  "massa corrida",
+  "gesso",
+  "torneira",
+  "chuveiro",
+  "vaso sanitario",
+  "pia",
+  "tanque",
+  "ralo",
+  "interruptor residencial",
+  "tomada residencial",
+
+  // ALIMENTOS / BEBIDAS
+  "chocolate",
+  "biscoito",
+  "bolacha",
+  "cafe",
+  "cha",
+  "refrigerante",
+  "suco",
+  "cerveja",
+  "vinho",
+  "bebida",
+  "alimento",
+  "comida",
+  "pop 100",
+  "galinha",
+
+  // OUTROS
+  "futebol",
+  "loteria",
+  "jogo de azar",
+  "maquina de costura",
+  "instrumento musical",
+  "violao",
+  "guitarra",
+  "teclado musical",
+  "piano",
+];
+
+// ============================================================
+// UTILITÁRIOS
+// ============================================================
+
+function json(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+function normalizar(texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function formatarPreco(valor) {
+  const numero = Number(valor);
+
+  return Number.isFinite(numero) && numero > 0
+    ? numero.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })
+    : "";
+}
+
+function erroLimitado(diagnostico, entrada) {
+  if (diagnostico.erros.length < 20) {
+    diagnostico.erros.push(entrada);
+  }
+}
+
+// ============================================================
+// CONTROLE
+// ============================================================
+
+function controlePadrao() {
+  return {
+    indiceCategoria: 0,
+    enviados: [],
+    recentes: [],
+   
+
+--- TRUNCATED ---
+Response was ~30,226 tokens (limit: 6,000). Use more specific queries to reduce response size.
