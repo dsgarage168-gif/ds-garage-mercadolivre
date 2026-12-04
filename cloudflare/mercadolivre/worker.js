@@ -4380,7 +4380,7 @@ export default {
           },
 
           estrategia:
-            "PRODUCT; /products/{id}/items com fallback buy_box_winner em HTTP 403",
+            "Hub autenticado de afiliados; busca automotiva e links curtos da Central de Afiliados",
 
         });
 
@@ -6714,18 +6714,13 @@ Authorization:
     ctx
   ) {
 
-    if (
-
-      new Date(
-        event.scheduledTime
-      ).getUTCMinutes() %
-        20 !==
-      0
-
-    ) {
-
+    if (new Date(event.scheduledTime).getUTCMinutes() % 20 !== 0) {
+      ctx.waitUntil(
+        fetch("https://ds-garage-scraper.onrender.com/")
+          .then(response => console.log("Render keepalive HTTP", response.status))
+          .catch(error => console.error("Render keepalive falhou", error && error.message || error))
+      );
       return;
-
     }
 
     if (
